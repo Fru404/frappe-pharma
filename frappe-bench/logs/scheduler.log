@@ -1,0 +1,257 @@
+2026-01-12 19:11:19,203 ERROR scheduler Exception in Enqueue Events for Site pharma-site
+Traceback (most recent call last):
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/env/lib/python3.10/site-packages/pymysql/connections.py", line 649, in connect
+    sock = socket.create_connection(
+  File "/usr/lib/python3.10/socket.py", line 845, in create_connection
+    raise err
+  File "/usr/lib/python3.10/socket.py", line 833, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/utils/scheduler.py", line 99, in enqueue_events_for_site
+    if is_scheduler_inactive():
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/utils/scheduler.py", line 143, in is_scheduler_inactive
+    if is_scheduler_disabled(verbose=verbose):
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/utils/scheduler.py", line 156, in is_scheduler_disabled
+    frappe.db.get_single_value("System Settings", "enable_scheduler")
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/database/database.py", line 836, in get_single_value
+    ).run()
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/query_builder/utils.py", line 87, in execute_query
+    result = frappe.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/database/database.py", line 207, in sql
+    self.connect()
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/database/database.py", line 112, in connect
+    self._conn: MariadbConnection | PostgresConnection = self.get_connection()
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/database/mariadb/database.py", line 108, in get_connection
+    conn = self._get_connection()
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/database/mariadb/database.py", line 114, in _get_connection
+    return self.create_connection()
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/apps/frappe/frappe/database/mariadb/database.py", line 117, in create_connection
+    return pymysql.connect(**self.get_connection_settings())
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/env/lib/python3.10/site-packages/pymysql/connections.py", line 361, in __init__
+    self.connect()
+  File "/home/fru/Desktop/frappe-pharma/frappe-bench/env/lib/python3.10/site-packages/pymysql/connections.py", line 716, in connect
+    raise exc
+pymysql.err.OperationalError: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-01-19 20:07:48,861 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_daily because it was found in queue for pharma.local
+2026-01-19 20:07:48,914 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for pharma.local
+2026-01-19 20:07:48,916 ERROR scheduler Skipped queueing frappe.core.doctype.user_invitation.user_invitation.mark_expired_invitations because it was found in queue for pharma.local
+2026-01-19 20:07:48,918 ERROR scheduler Skipped queueing erpnext.crm.doctype.contract.contract.update_status_for_contracts because it was found in queue for pharma.local
+2026-01-19 20:07:48,921 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for pharma.local
+2026-01-19 20:07:48,927 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for pharma.local
+2026-01-19 20:07:48,929 ERROR scheduler Skipped queueing erpnext.crm.utils.open_leads_opportunities_based_on_todays_event because it was found in queue for pharma.local
+2026-01-19 20:07:48,931 ERROR scheduler Skipped queueing erpnext.quality_management.doctype.quality_review.quality_review.review because it was found in queue for pharma.local
+2026-01-19 20:07:48,934 ERROR scheduler Skipped queueing erpnext.setup.doctype.email_digest.email_digest.send because it was found in queue for pharma.local
+2026-01-19 20:07:48,936 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.send_project_status_email_to_users because it was found in queue for pharma.local
+2026-01-19 20:07:48,938 ERROR scheduler Skipped queueing erpnext.accounts.utils.auto_create_exchange_rate_revaluation_daily because it was found in queue for pharma.local
+2026-01-19 20:07:48,941 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_weekly_updates because it was found in queue for pharma.local
+2026-01-19 20:07:48,946 ERROR scheduler Skipped queueing erpnext.support.doctype.service_level_agreement.service_level_agreement.check_agreement_status because it was found in queue for pharma.local
+2026-01-19 20:07:48,949 ERROR scheduler Skipped queueing frappe.sessions.clear_expired_sessions because it was found in queue for pharma.local
+2026-01-19 20:07:48,952 ERROR scheduler Skipped queueing frappe.email.doctype.auto_email_report.auto_email_report.send_daily because it was found in queue for pharma.local
+2026-01-19 20:07:48,954 ERROR scheduler Skipped queueing erpnext.crm.doctype.email_campaign.email_campaign.set_email_campaign_status because it was found in queue for pharma.local
+2026-01-19 20:07:48,957 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-01-19 20:07:48,959 ERROR scheduler Skipped queueing erpnext.accounts.doctype.fiscal_year.fiscal_year.auto_create_fiscal_year because it was found in queue for pharma.local
+2026-01-19 20:07:48,964 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.update_project_sales_billing because it was found in queue for pharma.local
+2026-01-19 20:07:48,968 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_settings.energy_point_settings.allocate_review_points because it was found in queue for pharma.local
+2026-01-19 20:07:48,971 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_contacts.google_contacts.sync because it was found in queue for pharma.local
+2026-01-19 20:07:48,973 ERROR scheduler Skipped queueing frappe.desk.doctype.changelog_feed.changelog_feed.fetch_changelog_feed because it was found in queue for pharma.local
+2026-01-19 20:07:48,978 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.asset.update_maintenance_status because it was found in queue for pharma.local
+2026-01-19 20:07:48,980 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for pharma.local
+2026-01-19 20:07:48,984 ERROR scheduler Skipped queueing erpnext.controllers.accounts_controller.update_invoice_status because it was found in queue for pharma.local
+2026-01-19 20:07:48,986 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.remove_unverified_record because it was found in queue for pharma.local
+2026-01-19 20:07:48,988 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for pharma.local
+2026-01-19 20:07:48,997 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for pharma.local
+2026-01-19 20:07:48,999 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset_maintenance_log.asset_maintenance_log.update_asset_maintenance_log_status because it was found in queue for pharma.local
+2026-01-19 20:07:49,002 ERROR scheduler Skipped queueing erpnext.projects.doctype.task.task.set_tasks_as_overdue because it was found in queue for pharma.local
+2026-01-19 20:07:49,010 ERROR scheduler Skipped queueing frappe.desk.notifications.clear_notifications because it was found in queue for pharma.local
+2026-01-19 20:07:49,013 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for pharma.local
+2026-01-19 20:07:49,018 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for pharma.local
+2026-01-19 20:07:49,023 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for pharma.local
+2026-01-19 20:07:49,025 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_statement_of_accounts.process_statement_of_accounts.send_auto_email because it was found in queue for pharma.local
+2026-01-19 20:07:49,030 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for pharma.local
+2026-01-19 20:07:49,034 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for pharma.local
+2026-01-19 20:07:49,037 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_log.energy_point_log.send_weekly_summary because it was found in queue for pharma.local
+2026-01-19 20:07:49,039 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_tool.bom_update_tool.auto_update_latest_price_in_all_boms because it was found in queue for pharma.local
+2026-01-19 20:07:49,041 ERROR scheduler Skipped queueing erpnext.stock.doctype.serial_no.serial_no.update_maintenance_status because it was found in queue for pharma.local
+2026-01-19 20:07:49,044 ERROR scheduler Skipped queueing frappe.automation.doctype.auto_repeat.auto_repeat.make_auto_repeat_entry because it was found in queue for pharma.local
+2026-01-19 20:07:49,046 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.depreciation.post_depreciation_entries because it was found in queue for pharma.local
+2026-01-19 20:07:49,048 ERROR scheduler Skipped queueing frappe.core.doctype.log_settings.log_settings.run_log_clean_up because it was found in queue for pharma.local
+2026-01-19 20:07:49,051 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for pharma.local
+2026-01-19 20:07:49,053 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_drive.google_drive.weekly_backup because it was found in queue for pharma.local
+2026-01-19 20:07:49,061 ERROR scheduler Skipped queueing erpnext.accounts.utils.run_ledger_health_checks because it was found in queue for pharma.local
+2026-01-19 20:07:49,071 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_drive.google_drive.daily_backup because it was found in queue for pharma.local
+2026-01-19 20:07:49,075 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for pharma.local
+2026-01-19 20:07:49,079 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_subscription.process_subscription.create_subscription_process because it was found in queue for pharma.local
+2026-01-19 20:07:49,082 ERROR scheduler Skipped queueing erpnext.buying.doctype.supplier_scorecard.supplier_scorecard.refresh_scorecards because it was found in queue for pharma.local
+2026-01-19 20:07:49,088 ERROR scheduler Skipped queueing erpnext.support.doctype.issue.issue.auto_close_tickets because it was found in queue for pharma.local
+2026-01-19 20:07:49,091 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_daily because it was found in queue for pharma.local
+2026-01-19 20:07:49,093 ERROR scheduler Skipped queueing erpnext.crm.doctype.email_campaign.email_campaign.send_email_to_leads_or_contacts because it was found in queue for pharma.local
+2026-01-19 20:07:49,096 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-01-19 20:08:49,276 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.asset.update_maintenance_status because it was found in queue for pharma.local
+2026-01-19 20:08:49,419 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_subscription.process_subscription.create_subscription_process because it was found in queue for pharma.local
+2026-01-19 20:08:49,438 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.remove_unverified_record because it was found in queue for pharma.local
+2026-01-19 20:08:49,447 ERROR scheduler Skipped queueing frappe.core.doctype.user_invitation.user_invitation.mark_expired_invitations because it was found in queue for pharma.local
+2026-01-19 20:08:49,457 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_statement_of_accounts.process_statement_of_accounts.send_auto_email because it was found in queue for pharma.local
+2026-01-19 20:08:49,473 ERROR scheduler Skipped queueing erpnext.crm.doctype.email_campaign.email_campaign.send_email_to_leads_or_contacts because it was found in queue for pharma.local
+2026-01-19 20:08:49,487 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_daily because it was found in queue for pharma.local
+2026-01-19 20:08:49,503 ERROR scheduler Skipped queueing frappe.sessions.clear_expired_sessions because it was found in queue for pharma.local
+2026-01-19 20:08:49,509 ERROR scheduler Skipped queueing erpnext.support.doctype.service_level_agreement.service_level_agreement.check_agreement_status because it was found in queue for pharma.local
+2026-01-19 20:08:49,542 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-01-19 20:08:49,550 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_settings.energy_point_settings.allocate_review_points because it was found in queue for pharma.local
+2026-01-19 20:08:49,554 ERROR scheduler Skipped queueing erpnext.stock.doctype.serial_no.serial_no.update_maintenance_status because it was found in queue for pharma.local
+2026-01-19 20:08:49,558 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_log.energy_point_log.send_weekly_summary because it was found in queue for pharma.local
+2026-01-19 20:08:49,561 ERROR scheduler Skipped queueing erpnext.buying.doctype.supplier_scorecard.supplier_scorecard.refresh_scorecards because it was found in queue for pharma.local
+2026-01-19 20:08:49,565 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset_maintenance_log.asset_maintenance_log.update_asset_maintenance_log_status because it was found in queue for pharma.local
+2026-01-19 20:08:49,588 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.update_project_sales_billing because it was found in queue for pharma.local
+2026-01-19 20:08:49,598 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for pharma.local
+2026-01-19 20:08:49,603 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_weekly_updates because it was found in queue for pharma.local
+2026-01-19 20:08:49,609 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_daily because it was found in queue for pharma.local
+2026-01-19 20:08:49,619 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for pharma.local
+2026-01-19 20:08:49,622 ERROR scheduler Skipped queueing erpnext.support.doctype.issue.issue.auto_close_tickets because it was found in queue for pharma.local
+2026-01-19 20:08:49,627 ERROR scheduler Skipped queueing frappe.desk.doctype.changelog_feed.changelog_feed.fetch_changelog_feed because it was found in queue for pharma.local
+2026-01-19 20:08:49,635 ERROR scheduler Skipped queueing erpnext.accounts.doctype.fiscal_year.fiscal_year.auto_create_fiscal_year because it was found in queue for pharma.local
+2026-01-19 20:08:49,640 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-01-19 20:08:49,643 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.send_project_status_email_to_users because it was found in queue for pharma.local
+2026-01-19 20:08:49,647 ERROR scheduler Skipped queueing erpnext.accounts.utils.auto_create_exchange_rate_revaluation_daily because it was found in queue for pharma.local
+2026-01-19 20:08:49,650 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for pharma.local
+2026-01-19 20:08:49,654 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for pharma.local
+2026-01-19 20:08:49,661 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for pharma.local
+2026-01-19 20:08:49,670 ERROR scheduler Skipped queueing erpnext.projects.doctype.task.task.set_tasks_as_overdue because it was found in queue for pharma.local
+2026-02-20 02:09:12,148 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_daily because it was found in queue for pharma.local
+2026-02-20 02:09:12,274 ERROR scheduler Skipped queueing erpnext.crm.utils.open_leads_opportunities_based_on_todays_event because it was found in queue for pharma.local
+2026-02-20 02:09:12,283 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.depreciation.post_depreciation_entries because it was found in queue for pharma.local
+2026-02-20 02:09:12,288 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for pharma.local
+2026-02-20 02:09:12,292 ERROR scheduler Skipped queueing frappe.utils.change_log.check_for_update because it was found in queue for pharma.local
+2026-02-20 02:09:12,296 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.asset.make_post_gl_entry because it was found in queue for pharma.local
+2026-02-20 02:09:12,299 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_weekly_updates because it was found in queue for pharma.local
+2026-02-20 02:09:12,302 ERROR scheduler Skipped queueing erpnext.crm.doctype.opportunity.opportunity.auto_close_opportunity because it was found in queue for pharma.local
+2026-02-20 02:09:12,305 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,308 ERROR scheduler Skipped queueing erpnext.stock.reorder_item.reorder_item because it was found in queue for pharma.local
+2026-02-20 02:09:12,311 ERROR scheduler Skipped queueing erpnext.crm.doctype.contract.contract.update_status_for_contracts because it was found in queue for pharma.local
+2026-02-20 02:09:12,314 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.update_project_sales_billing because it was found in queue for pharma.local
+2026-02-20 02:09:12,317 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_daily_alerts because it was found in queue for pharma.local
+2026-02-20 02:09:12,320 ERROR scheduler Skipped queueing erpnext.quality_management.doctype.quality_review.quality_review.review because it was found in queue for pharma.local
+2026-02-20 02:09:12,323 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_tool.bom_update_tool.auto_update_latest_price_in_all_boms because it was found in queue for pharma.local
+2026-02-20 02:09:12,326 ERROR scheduler Skipped queueing frappe.core.doctype.user_invitation.user_invitation.mark_expired_invitations because it was found in queue for pharma.local
+2026-02-20 02:09:12,328 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for pharma.local
+2026-02-20 02:09:12,331 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for pharma.local
+2026-02-20 02:09:12,334 ERROR scheduler Skipped queueing frappe.desk.doctype.event.event.send_event_digest because it was found in queue for pharma.local
+2026-02-20 02:09:12,337 ERROR scheduler Skipped queueing erpnext.accounts.utils.auto_create_exchange_rate_revaluation_daily because it was found in queue for pharma.local
+2026-02-20 02:09:12,339 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for pharma.local
+2026-02-20 02:09:12,342 ERROR scheduler Skipped queueing erpnext.setup.doctype.email_digest.email_digest.send because it was found in queue for pharma.local
+2026-02-20 02:09:12,345 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-02-20 02:09:12,348 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_log.energy_point_log.send_weekly_summary because it was found in queue for pharma.local
+2026-02-20 02:09:12,351 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for pharma.local
+2026-02-20 02:09:12,354 ERROR scheduler Skipped queueing erpnext.setup.doctype.company.company.cache_companies_monthly_sales_history because it was found in queue for pharma.local
+2026-02-20 02:09:12,356 ERROR scheduler Skipped queueing erpnext.projects.doctype.task.task.set_tasks_as_overdue because it was found in queue for pharma.local
+2026-02-20 02:09:12,359 ERROR scheduler Skipped queueing frappe.email.doctype.auto_email_report.auto_email_report.send_monthly because it was found in queue for pharma.local
+2026-02-20 02:09:12,362 ERROR scheduler Skipped queueing erpnext.accounts.deferred_revenue.process_deferred_accounting because it was found in queue for pharma.local
+2026-02-20 02:09:12,365 ERROR scheduler Skipped queueing frappe.desk.doctype.changelog_feed.changelog_feed.fetch_changelog_feed because it was found in queue for pharma.local
+2026-02-20 02:09:12,368 ERROR scheduler Skipped queueing erpnext.buying.doctype.supplier_quotation.supplier_quotation.set_expired_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,372 ERROR scheduler Skipped queueing erpnext.controllers.accounts_controller.update_invoice_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,375 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for pharma.local
+2026-02-20 02:09:12,377 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_daily because it was found in queue for pharma.local
+2026-02-20 02:09:12,379 ERROR scheduler Skipped queueing erpnext.accounts.doctype.fiscal_year.fiscal_year.auto_create_fiscal_year because it was found in queue for pharma.local
+2026-02-20 02:09:12,381 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset_maintenance_log.asset_maintenance_log.update_asset_maintenance_log_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,384 ERROR scheduler Skipped queueing frappe.email.doctype.newsletter.newsletter.send_scheduled_email because it was found in queue for pharma.local
+2026-02-20 02:09:12,387 ERROR scheduler Skipped queueing frappe.search.sqlite_search.build_index_if_not_exists because it was found in queue for pharma.local
+2026-02-20 02:09:12,391 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.remove_unverified_record because it was found in queue for pharma.local
+2026-02-20 02:09:12,393 ERROR scheduler Skipped queueing frappe.email.doctype.auto_email_report.auto_email_report.send_daily because it was found in queue for pharma.local
+2026-02-20 02:09:12,396 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_drive.google_drive.weekly_backup because it was found in queue for pharma.local
+2026-02-20 02:09:12,399 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.asset.update_maintenance_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,402 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_settings.energy_point_settings.allocate_review_points because it was found in queue for pharma.local
+2026-02-20 02:09:12,405 ERROR scheduler Skipped queueing frappe.core.doctype.log_settings.log_settings.run_log_clean_up because it was found in queue for pharma.local
+2026-02-20 02:09:12,408 ERROR scheduler Skipped queueing erpnext.buying.doctype.supplier_scorecard.supplier_scorecard.refresh_scorecards because it was found in queue for pharma.local
+2026-02-20 02:09:12,411 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,413 ERROR scheduler Skipped queueing erpnext.support.doctype.service_level_agreement.service_level_agreement.check_agreement_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,416 ERROR scheduler Skipped queueing erpnext.accounts.utils.auto_create_exchange_rate_revaluation_monthly because it was found in queue for pharma.local
+2026-02-20 02:09:12,420 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_daily_updates because it was found in queue for pharma.local
+2026-02-20 02:09:12,423 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for pharma.local
+2026-02-20 02:09:12,428 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for pharma.local
+2026-02-20 02:09:12,431 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_contacts.google_contacts.sync because it was found in queue for pharma.local
+2026-02-20 02:09:12,434 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for pharma.local
+2026-02-20 02:09:12,438 ERROR scheduler Skipped queueing frappe.automation.doctype.auto_repeat.auto_repeat.make_auto_repeat_entry because it was found in queue for pharma.local
+2026-02-20 02:09:12,441 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_monthly because it was found in queue for pharma.local
+2026-02-20 02:09:12,444 ERROR scheduler Skipped queueing erpnext.support.doctype.issue.issue.auto_close_tickets because it was found in queue for pharma.local
+2026-02-20 02:09:12,446 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for pharma.local
+2026-02-20 02:09:12,451 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for pharma.local
+2026-02-20 02:09:12,456 ERROR scheduler Skipped queueing erpnext.stock.doctype.serial_no.serial_no.update_maintenance_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,459 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for pharma.local
+2026-02-20 02:09:12,461 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_log.energy_point_log.send_monthly_summary because it was found in queue for pharma.local
+2026-02-20 02:09:12,464 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for pharma.local
+2026-02-20 02:09:12,470 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for pharma.local
+2026-02-20 02:09:12,473 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for pharma.local
+2026-02-20 02:09:12,475 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_subscription.process_subscription.create_subscription_process because it was found in queue for pharma.local
+2026-02-20 02:09:12,478 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for pharma.local
+2026-02-20 02:09:12,481 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for pharma.local
+2026-02-20 02:09:12,484 ERROR scheduler Skipped queueing frappe.sessions.clear_expired_sessions because it was found in queue for pharma.local
+2026-02-20 02:09:12,487 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_drive.google_drive.daily_backup because it was found in queue for pharma.local
+2026-02-20 02:09:12,490 ERROR scheduler Skipped queueing erpnext.accounts.utils.run_ledger_health_checks because it was found in queue for pharma.local
+2026-02-20 02:09:12,494 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for pharma.local
+2026-02-20 02:09:12,497 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for pharma.local
+2026-02-20 02:09:12,501 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_statement_of_accounts.process_statement_of_accounts.send_auto_email because it was found in queue for pharma.local
+2026-02-20 02:09:12,505 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-02-20 02:09:12,508 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for pharma.local
+2026-02-20 02:09:12,511 ERROR scheduler Skipped queueing erpnext.selling.doctype.quotation.quotation.set_expired_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,515 ERROR scheduler Skipped queueing erpnext.crm.doctype.email_campaign.email_campaign.set_email_campaign_status because it was found in queue for pharma.local
+2026-02-20 02:09:12,519 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for pharma.local
+2026-02-20 02:09:12,522 ERROR scheduler Skipped queueing frappe.desk.notifications.clear_notifications because it was found in queue for pharma.local
+2026-02-20 02:09:12,525 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for pharma.local
+2026-02-20 02:09:12,528 ERROR scheduler Skipped queueing erpnext.crm.doctype.email_campaign.email_campaign.send_email_to_leads_or_contacts because it was found in queue for pharma.local
+2026-02-20 02:09:12,531 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.send_project_status_email_to_users because it was found in queue for pharma.local
+2026-02-20 02:09:12,534 ERROR scheduler Skipped queueing erpnext.accounts.utils.auto_create_exchange_rate_revaluation_weekly because it was found in queue for pharma.local
+2026-02-20 02:10:12,658 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for pharma.local
+2026-02-20 02:10:12,664 ERROR scheduler Skipped queueing frappe.automation.doctype.auto_repeat.auto_repeat.make_auto_repeat_entry because it was found in queue for pharma.local
+2026-02-20 02:10:12,672 ERROR scheduler Skipped queueing erpnext.crm.doctype.email_campaign.email_campaign.send_email_to_leads_or_contacts because it was found in queue for pharma.local
+2026-02-20 02:10:12,677 ERROR scheduler Skipped queueing frappe.core.doctype.log_settings.log_settings.run_log_clean_up because it was found in queue for pharma.local
+2026-02-20 02:10:12,680 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-02-20 02:10:12,684 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for pharma.local
+2026-02-20 02:10:12,688 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for pharma.local
+2026-02-20 02:10:12,691 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for pharma.local
+2026-02-20 02:10:12,697 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_drive.google_drive.weekly_backup because it was found in queue for pharma.local
+2026-02-20 02:10:12,707 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_subscription.process_subscription.create_subscription_process because it was found in queue for pharma.local
+2026-02-20 02:10:12,711 ERROR scheduler Skipped queueing erpnext.support.doctype.issue.issue.auto_close_tickets because it was found in queue for pharma.local
+2026-02-20 02:10:12,714 ERROR scheduler Skipped queueing erpnext.buying.doctype.supplier_scorecard.supplier_scorecard.refresh_scorecards because it was found in queue for pharma.local
+2026-02-20 02:10:12,718 ERROR scheduler Skipped queueing erpnext.controllers.accounts_controller.update_invoice_status because it was found in queue for pharma.local
+2026-02-20 02:10:12,722 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.asset.make_post_gl_entry because it was found in queue for pharma.local
+2026-02-20 02:10:12,724 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset.depreciation.post_depreciation_entries because it was found in queue for pharma.local
+2026-02-20 02:10:12,726 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for pharma.local
+2026-02-20 02:10:12,729 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.send_project_status_email_to_users because it was found in queue for pharma.local
+2026-02-20 02:10:12,732 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for pharma.local
+2026-02-20 02:10:12,738 ERROR scheduler Skipped queueing frappe.integrations.doctype.s3_backup_settings.s3_backup_settings.take_backups_weekly because it was found in queue for pharma.local
+2026-02-20 02:10:12,740 ERROR scheduler Skipped queueing erpnext.setup.doctype.company.company.cache_companies_monthly_sales_history because it was found in queue for pharma.local
+2026-02-20 02:10:12,743 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_weekly_updates because it was found in queue for pharma.local
+2026-02-20 02:10:12,750 ERROR scheduler Skipped queueing erpnext.buying.doctype.supplier_quotation.supplier_quotation.set_expired_status because it was found in queue for pharma.local
+2026-02-20 02:10:12,756 ERROR scheduler Skipped queueing erpnext.projects.doctype.task.task.set_tasks_as_overdue because it was found in queue for pharma.local
+2026-02-20 02:10:12,762 ERROR scheduler Skipped queueing erpnext.crm.utils.open_leads_opportunities_based_on_todays_event because it was found in queue for pharma.local
+2026-02-20 02:10:12,766 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for pharma.local
+2026-02-20 02:10:12,770 ERROR scheduler Skipped queueing erpnext.crm.doctype.opportunity.opportunity.auto_close_opportunity because it was found in queue for pharma.local
+2026-02-20 02:10:12,776 ERROR scheduler Skipped queueing frappe.sessions.clear_expired_sessions because it was found in queue for pharma.local
+2026-02-20 02:10:12,785 ERROR scheduler Skipped queueing erpnext.accounts.deferred_revenue.process_deferred_accounting because it was found in queue for pharma.local
+2026-02-20 02:10:12,788 ERROR scheduler Skipped queueing erpnext.stock.reorder_item.reorder_item because it was found in queue for pharma.local
+2026-02-20 02:10:12,793 ERROR scheduler Skipped queueing erpnext.crm.doctype.email_campaign.email_campaign.set_email_campaign_status because it was found in queue for pharma.local
+2026-02-20 02:10:12,801 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_settings.energy_point_settings.allocate_review_points because it was found in queue for pharma.local
+2026-02-20 02:10:12,803 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for pharma.local
+2026-02-20 02:10:12,805 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_drive.google_drive.daily_backup because it was found in queue for pharma.local
+2026-02-20 02:10:12,807 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for pharma.local
+2026-02-20 02:10:12,809 ERROR scheduler Skipped queueing erpnext.assets.doctype.asset_maintenance_log.asset_maintenance_log.update_asset_maintenance_log_status because it was found in queue for pharma.local
+2026-02-20 02:10:12,812 ERROR scheduler Skipped queueing erpnext.quality_management.doctype.quality_review.quality_review.review because it was found in queue for pharma.local
+2026-02-20 02:10:12,823 ERROR scheduler Skipped queueing erpnext.setup.doctype.email_digest.email_digest.send because it was found in queue for pharma.local
+2026-02-20 02:10:12,826 ERROR scheduler Skipped queueing frappe.desk.notifications.clear_notifications because it was found in queue for pharma.local
+2026-02-20 02:10:12,830 ERROR scheduler Skipped queueing frappe.utils.change_log.check_for_update because it was found in queue for pharma.local
+2026-02-20 02:10:12,838 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.update_project_sales_billing because it was found in queue for pharma.local
+2026-02-20 02:10:12,843 ERROR scheduler Skipped queueing erpnext.accounts.utils.auto_create_exchange_rate_revaluation_monthly because it was found in queue for pharma.local
+2026-02-20 02:10:12,858 ERROR scheduler Skipped queueing erpnext.stock.doctype.serial_no.serial_no.update_maintenance_status because it was found in queue for pharma.local
+2026-02-20 02:10:12,871 ERROR scheduler Skipped queueing erpnext.accounts.doctype.fiscal_year.fiscal_year.auto_create_fiscal_year because it was found in queue for pharma.local
+2026-02-20 02:10:12,874 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_statement_of_accounts.process_statement_of_accounts.send_auto_email because it was found in queue for pharma.local
+2026-02-20 02:10:12,877 ERROR scheduler Skipped queueing frappe.email.doctype.auto_email_report.auto_email_report.send_daily because it was found in queue for pharma.local
+2026-02-20 02:10:12,882 ERROR scheduler Skipped queueing frappe.social.doctype.energy_point_log.energy_point_log.send_weekly_summary because it was found in queue for pharma.local
+2026-02-20 02:10:12,885 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.remove_unverified_record because it was found in queue for pharma.local
+2026-02-20 02:10:12,891 ERROR scheduler Skipped queueing frappe.integrations.doctype.dropbox_settings.dropbox_settings.take_backups_daily because it was found in queue for pharma.local
+2026-02-20 02:10:12,894 ERROR scheduler Skipped queueing frappe.desk.doctype.changelog_feed.changelog_feed.fetch_changelog_feed because it was found in queue for pharma.local
+2026-02-20 02:10:12,898 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for pharma.local
+2026-02-20 02:10:12,901 ERROR scheduler Skipped queueing erpnext.selling.doctype.quotation.quotation.set_expired_status because it was found in queue for pharma.local
+2026-02-20 02:10:12,905 ERROR scheduler Skipped queueing erpnext.support.doctype.service_level_agreement.service_level_agreement.check_agreement_status because it was found in queue for pharma.local

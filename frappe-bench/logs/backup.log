@@ -1,0 +1,60 @@
+set -o pipefail; /usr/bin/mariadb-dump --user=_6422711486ed6b0d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6422711486ed6b0d | /usr/bin/gzip >> ./pharma-site/private/backups/20260112_180002-pharma-site-database.sql.gz
+
+Backup Summary for pharma-site at 2026-01-12 18:00:03.664452
+Config  : ./pharma-site/private/backups/20260112_180002-pharma-site-site_config_backup.json 94.0B
+Database: ./pharma-site/private/backups/20260112_180002-pharma-site-database.sql.gz         235.1KiB
+Backup for Site pharma-site has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_6422711486ed6b0d --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _6422711486ed6b0d | /usr/bin/gzip >> ./pharma-site/private/backups/20260113_120007-pharma-site-database.sql.gz
+
+Backup Summary for pharma-site at 2026-01-13 12:00:09.216841
+Config  : ./pharma-site/private/backups/20260113_120007-pharma-site-site_config_backup.json 94.0B
+Database: ./pharma-site/private/backups/20260113_120007-pharma-site-database.sql.gz         241.4KiB
+Backup for Site pharma-site has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260117_120012-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-01-17 12:00:41.216474
+Config  : ./pharma.local/private/backups/20260117_120012-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260117_120012-pharma_local-database.sql.gz         927.5KiB
+Backup for Site pharma.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260120_000003-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-01-20 00:00:05.769048
+Config  : ./pharma.local/private/backups/20260120_000003-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260120_000003-pharma_local-database.sql.gz         947.7KiB
+Backup for Site pharma.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260121_180004-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-01-21 18:00:08.397179
+Config  : ./pharma.local/private/backups/20260121_180004-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260121_180004-pharma_local-database.sql.gz         965.1KiB
+Backup for Site pharma.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260123_180010-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-01-23 18:00:14.117784
+Config  : ./pharma.local/private/backups/20260123_180010-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260123_180010-pharma_local-database.sql.gz         866.6KiB
+Backup for Site pharma.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260215_120012-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-02-15 12:00:40.768648
+Config  : ./pharma.local/private/backups/20260215_120012-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260215_120012-pharma_local-database.sql.gz         867.7KiB
+Backup for Site pharma.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260218_180011-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-02-18 18:00:35.673239
+Config  : ./pharma.local/private/backups/20260218_180011-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260218_180011-pharma_local-database.sql.gz         867.7KiB
+Backup for Site pharma.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260220_000003-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-02-20 00:00:05.270838
+Config  : ./pharma.local/private/backups/20260220_000003-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260220_000003-pharma_local-database.sql.gz         867.7KiB
+Backup for Site pharma.local has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_4213ed3aa399fb11 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _4213ed3aa399fb11 | /usr/bin/gzip >> ./pharma.local/private/backups/20260220_060011-pharma_local-database.sql.gz
+
+Backup Summary for pharma.local at 2026-02-20 06:00:14.693947
+Config  : ./pharma.local/private/backups/20260220_060011-pharma_local-site_config_backup.json 94.0B
+Database: ./pharma.local/private/backups/20260220_060011-pharma_local-database.sql.gz         851.4KiB
+Backup for Site pharma.local has been successfully completed

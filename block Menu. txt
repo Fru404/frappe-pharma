@@ -1,0 +1,46 @@
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:15px;">
+
+  <a href="/app/point-of-sale"
+     style="background:#4CAF50; color:white; padding:20px; border-radius:12px; text-align:center; text-decoration:none;">
+    <i class="fa fa-medkit fa-2x"></i><br>
+    Pharmacy POS
+  </a>
+
+  <a href="/app/sales-invoice"
+     style="background:#2196F3; color:white; padding:20px; border-radius:12px; text-align:center; text-decoration:none;">
+    <i class="fa fa-file-text fa-2x"></i><br>
+    Sales Invoice
+  </a>
+
+  <a href="/app/stock-entry"
+     style="background:#FF9800; color:white; padding:20px; border-radius:12px; text-align:center; text-decoration:none;">
+    <i class="fa fa-cubes fa-2x"></i><br>
+    Stock Entry
+  </a>
+
+  <a href="/app/item"
+     style="background:#9C27B0; color:white; padding:20px; border-radius:12px; text-align:center; text-decoration:none;">
+    <i class="fas fa-pills fa-2x"></i><br>
+    Medicines
+  </a>
+
+  <a href="/app/customer"
+     style="background:#16A085; color:white; padding:20px; border-radius:12px; text-align:center; text-decoration:none;">
+    <i class="fa fa-users fa-2x"></i><br>
+    Patients
+  </a>
+
+  <a href="/app/purchase-invoice"
+     style="background:#F44336; color:white; padding:20px; border-radius:12px; text-align:center; text-decoration:none;">
+    <i class="fa fa-shopping-cart fa-2x"></i><br>
+    Purchase Invoice
+  </a>
+
+  <a href="/app/query-report/Stock%20Balance"
+     style="background:#607D8B; color:white; padding:20px; border-radius:12px; text-align:center; text-decoration:none;">
+    <i class="fa fa-bar-chart fa-2x"></i><br>
+    Stock Balance
+  </a>
+
+</div>
+
